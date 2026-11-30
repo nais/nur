@@ -8,22 +8,22 @@
 }: let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "3c13ec2b509f42d9bed8773ba59dc9ad45f21cfcd919eed6a4abcf2e62e0253e";
-    aarch64-linux = "d60304bfaf5715866d80a53a83e0899937c8b844fd3e4eaf3dfa3b0ba4592169";
-    x86_64-darwin = "0cd9f6e2d9a4816eca7c949a4c0c1a5d7d5923176d54080f72dfaba01def9716";
-    aarch64-darwin = "a1862f8b4caadd16e990422058bce12b26b183f421c528ccd5ea6e00d942ec7f";
+    x86_64-linux = "49e7138aa76a6d7cd7f548e3b0743fc1a8647aac178598da4b2533fa57a246e2";
+    aarch64-linux = "e72438ffb1c5dcdca200d23fab00eed79d1b98196077ab49612f5530bcbffcae";
+    x86_64-darwin = "854974300b2b3c4c3c146cd71c29a434671d91a142f277b71f62c6c9fddfe293";
+    aarch64-darwin = "1781bb8fa19555178365bd87be62ccb651e27085d706e51ff8f66722734c78d0";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/nais/cli/releases/download/v12.1.0/nais-cli_linux_amd64.tgz";
-    aarch64-linux = "https://github.com/nais/cli/releases/download/v12.1.0/nais-cli_linux_arm64.tgz";
-    x86_64-darwin = "https://github.com/nais/cli/releases/download/v12.1.0/nais-cli_darwin_amd64.tgz";
-    aarch64-darwin = "https://github.com/nais/cli/releases/download/v12.1.0/nais-cli_darwin_arm64.tgz";
+    x86_64-linux = "https://github.com/nais/cli/releases/download/v12.1.1/nais-cli_linux_amd64.tgz";
+    aarch64-linux = "https://github.com/nais/cli/releases/download/v12.1.1/nais-cli_linux_arm64.tgz";
+    x86_64-darwin = "https://github.com/nais/cli/releases/download/v12.1.1/nais-cli_darwin_amd64.tgz";
+    aarch64-darwin = "https://github.com/nais/cli/releases/download/v12.1.1/nais-cli_darwin_arm64.tgz";
   };
 in
   stdenvNoCC.mkDerivation {
     pname = "nais-cli";
-    version = "12.1.0";
+    version = "12.1.1";
     src = fetchurl {
       url = urlMap.${system};
       sha256 = shaMap.${system};
